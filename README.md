@@ -51,7 +51,7 @@ Each trait or preference persona comes in two forms: the person's item-by-item a
 
 ### 1. Ranking individuals
 
-![How well each model ranks individuals](figures/fig1_ranking_auc.png)
+![How well each model ranks individuals](fig1_ranking_auc.png)
 
 **Figure 1.** AUC with 95% bootstrap intervals for 300 people. (a) WTA/WTP, ranking people who answered the same question. (b) Grocery purchases, all 40 decisions per person. Dashed line: chance.
 
@@ -71,7 +71,7 @@ Every model, regression or LLM, is far below the human retest on WTA/WTP: people
 
 ### 2. Reproducing the WTA–WTP gap
 
-![The WTA–WTP gap](figures/fig2_wta_wtp_gap.png)
+![The WTA–WTP gap](fig2_wta_wtp_gap.png)
 
 **Figure 2.** Median price bracket named for WTP (open rings) and WTA (filled dots). Gap = difference in brackets on the 10-point list. The third question (WTP to reduce the risk from 4 to 3 in 1,000) is not shown.
 
@@ -79,7 +79,7 @@ The gap appears in proportion to the preference information a persona carries, i
 
 ### 3. Response to price
 
-![Purchase rate by price](figures/fig3_demand_curve.png)
+![Purchase rate by price](fig3_demand_curve.png)
 
 **Figure 3.** Share of decisions answered "would buy", by price band. Persona versions with scale scores lie close to their item versions and are not shown.
 
@@ -116,7 +116,7 @@ Personas get the direction right but buy too much at every price; adding prefere
    - `python persona_sim.py simulate --n 300 --draws 3 --concurrency 3 --personas c2_traits,c3_preferences`
    - `python persona_sim.py score`
 
-`results/` holds the tables behind this page; `regression_all_2058.csv` is the regression on all respondents and all four bias tasks.
+The CSV files hold the tables behind this page; `regression_all_2058.csv` is the regression on all respondents and all four bias tasks.
 
 ## Data source and licence
 
