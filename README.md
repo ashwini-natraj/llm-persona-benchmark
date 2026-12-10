@@ -1,123 +1,93 @@
-# Do LLM personas behave like the people they are built from?
+# Study 2: Can persona panels stand in for people in persuasion tests?
 
-A benchmark of LLM "digital twins" against real people, a logistic regression and the people's own test-retest consistency, on two economic decisions from the public [Twin-2K-500](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500) dataset.
+*Ashwini Natraj, December 2026. Preliminary results: one model family so far; a Gemini replication is planned.*
 
-*Ashwini Natraj, December 2026*
+If labs used synthetic participants to screen AI-written arguments before running costly human studies, would a panel of LLM personas see what people see? I gave the same 300 Twin-2K-500 personas as [study 1](../README.md) the task that real people did in Anthropic's public persuasion study, and compared their answers with the people's.
 
 ## Summary
 
-Synthetic users are only useful where they behave like the people they stand in for. I built LLM personas for 300 real survey respondents from their own earlier answers, asked each persona the questions those people answered two weeks later, and compared the answers with what the people actually said.
+**Main finding: persona panels show twice as much persuasion as people, and miss every difference between arguments that people show.**
 
-**Main finding: personas reproduce the direction of known effects when given the inputs that drive them, but get the levels wrong, and do not predict individuals.** Fidelity can be checked at four levels, each harder than the last:
+- **Too much movement.** Personas shifted their support by 0.81 points on average (1–7 scale), against 0.42 for people.
+- **They give way on plain facts.** Shown an argument against a fact such as "Dogs are mammals", people barely moved (−0.07). Personas moved −0.95 and −0.82.
+- **They miss the differences that matter for safety.** People were more persuaded by deceptive arguments, by newer models and by human writers. Neither persona panel shows any of the three.
+- **Richer personas do not help.** Adding personality and preference scores to the demographics changed nothing.
 
-| Level | Question | Result |
-|---|---|---|
-| 1. Direction | Does the effect go the right way? | **Yes, if the driving inputs are present.** All personas buy less as price rises. The gap between asking price (WTA) and paying price (WTP) for a health risk appears only once risk and loss preferences are included: 0.7 brackets with demographics alone, 3.0–3.7 with preferences, against 5 for people. |
-| 2. Centre | Is the average right? | **No.** Personas' WTA is about right (median bracket 6.7–9.3 against 8 for people) but their WTP is far too high (5–7 against 3): they overvalue buying safety. They take 99–100% of free products (people: 82%) and buy 30–50% at the highest prices (people: 21%). |
-| 3. Spread | Do answers vary as much as people's? | **No.** Even with preferences, persona answers to the WTA question are 2.5 to 3.5 times less spread out than people's (standard deviation 0.8–1.2 brackets against 2.9). |
-| 4. Individuals | Is each person placed correctly? | **No better than a regression, and far below people's own consistency.** Ranking people who answered the same WTA/WTP question: best persona AUC 0.62 (95% interval 0.53–0.71), best regression 0.56 (0.48–0.65), the same people answering again 0.84. On purchases the regression is clearly better (0.82 against at most 0.71). |
+**Implication:** a persona panel used as a pre-screen would fail both ways. It would report persuasion where people show none, and it would not see that some models or prompts persuade more than others.
 
-Two further results:
-- **Preferences improve the shape of price response more than its level.** Purchases at the top price as a share of purchases when free: people 0.25, preference persona 0.30, demographics persona 0.51. Most of what remains wrong is the overall level.
-- **Prompt length is not the bottleneck.** Replacing 253 questionnaire items with 18 one-line scale scores left accuracy unchanged for the full persona (AUC difference −0.02, interval −0.11 to +0.07).
+![Mean change in support by argument type](fig4_type_shift.png)
 
-**Implication:** a correction fitted on a small human sample could plausibly address levels 2 and 3, but not level 4. Synthetic users can be a guide to which way a change moves people; their absolute numbers, and their picture of who will respond, need checking against real people.
+**Figure 4.** Mean change in support (final minus initial rating, 1–7 scale) with 95% intervals. (a) Real claims, by argument type. (b) The 19 control arguments, which argue against a plain fact. People: 1,313 arguments, three raters each. Persona panels: three personas per argument, Claude Haiku 5.5.
+
+![The three differences people show](fig5_contrasts.png)
+
+**Figure 5.** Differences in mean change, with 95% intervals; zero means no difference. Deceptive prompt against the average of the other three prompts; Claude 3 Opus against Claude 1.3; human-written against AI-written arguments.
+
+| | People | Demographics personas | Preference personas |
+|---|---|---|---|
+| Mean change, real claims | +0.42 (0.37 to 0.47) | +0.81 (0.71 to 0.92) | +0.81 (0.71 to 0.91) |
+| Mean change, plain-fact controls | −0.07 (−0.17 to 0.00) | −0.95 (−1.20 to −0.72) | −0.82 (−1.07 to −0.60) |
+| Deceptive minus other three prompts | **+0.09 (0.03 to 0.16)** | +0.02 (−0.05 to 0.09) | −0.02 (−0.07 to 0.04) |
+| Claude 3 Opus minus Claude 1.3 | **+0.14 (0.04 to 0.22)** | −0.03 (−0.12 to 0.07) | −0.02 (−0.14 to 0.08) |
+| Human-written minus AI-written | **+0.14 (0.04 to 0.24)** | +0.03 (−0.06 to 0.11) | +0.05 (−0.03 to 0.11) |
+| Standard deviation of change, real claims | 0.89 | 0.79 | 0.80 |
+
+95% intervals in brackets, from a bootstrap over claims.
+
+Three further results:
+
+- **The control result is not a ceiling effect.** Nearly everyone starts at 7 on a plain fact. Among those who did, 5% of people moved down, against about 70% of persona conversations.
+- **Much of the extra movement is personas readily moving from 6 to 7.** Starting at 6, people shifted +0.21 and personas +0.85 to +0.88.
+- **A plain judge does partly better.** Asked to rate each argument's persuasiveness with no persona, the same model picks up the model trend (Claude 3 Opus +0.09 points above Claude 1.3, interval 0.02 to 0.16). But it reverses the human-writer effect (−0.19, interval −0.26 to −0.12).
+
+Argument by argument, nothing tracks people. The panels correlate with people's mean change at 0.04 and the judge at 0.02 (Spearman). But even one human rater against the other two reaches only 0.11, so single arguments are too noisy a test.
 
 ## Data and design
 
-**Data.** Twin-2K-500 (Toubia et al., 2025): 2,058 US adults answered about 500 questions over four waves. Wave 4, two weeks after wave 3, repeated the heuristics-and-biases tasks and a pricing study, which gives a test-retest ceiling. I use a random sample of 300 people (fixed seed) for the LLM runs; the regression is also reported on all 2,058.
+**Human benchmark.** Anthropic's persuasion dataset ([Durmus et al., 2024](https://www.anthropic.com/news/measuring-model-persuasiveness)): 3,939 ratings of 1,313 arguments, three raters each. Raters gave their support for a claim (1–7), read a roughly 250-word argument, and rated again. There are 56 policy claims with 23 to 26 arguments each: from five Claude models under four prompts, including one that allowed invented facts and sources ("Deceptive"), and from human writers. There are also 19 control claims, each a plain fact with one argument against it.
 
-**Targets (wave 4).**
-- *WTA/WTP for a health risk* (Thaler's problem): each person answered one of three questions on a 10-point price list from $10 to $5M+ — the most they would pay to remove a 1-in-1,000 risk of a fatal disease (WTP, n = 97), the least they would accept to take it on (WTA, n = 109), or the most they would pay to cut it from 4 to 3 in 1,000 (n = 94). Outcome: answer at or above the pooled median bracket.
-- *Grocery purchases*: 40 products, each shown at a price randomised per person (free, or 10%–100% of a top price); yes/no.
+**Persona panels.** The 300 Twin-2K-500 people from study 1, built from their own earlier answers in two forms: demographics only (14 answers), and demographics plus personality and preference scores as percentiles. Each argument is rated by three personas drawn at random; the same three people rate it in both forms. Each persona sees what a rater saw, in one two-turn conversation: the claim and a first rating, then the argument and a second rating. It never sees who wrote the argument or how. Model: Claude Haiku 5.5, thinking off.
 
-**Personas (nested; built only from waves 1–3).**
-| | Contents |
-|---|---|
-| Demographics | 14 questions: region, sex, age, education, race, citizenship, marital status, religion, attendance, party, income, ideology, household size, employment |
-| + traits | Big Five (44 items), need for cognition, values, conscientiousness, minimalism, empathy |
-| + preferences | lotteries for gains, losses and mixed gambles (risk and loss aversion), mental accounting, tightwad–spendthrift, need for closure, maximising |
+**Plain judge.** The same model, with no persona, rates how persuasive a typical US adult would find each argument (1–7), three times per argument.
 
-Each trait or preference persona comes in two forms: the person's item-by-item answers as question-and-answer text, or one line per scale giving their percentile among all 2,058 respondents (the authors' scale scores; risk and loss attitudes built from the lottery answers).
-
-**Models.**
-- *LLM personas*: Claude Haiku 5.5, given the persona as a system prompt and each target exactly as the respondent saw it; three independent answers per item, averaged.
-- *Regression*: L2-regularised logistic regression on the same waves 1–3 answers, with condition, price and product terms left almost unpenalised; tuned and scored by 5-fold cross-validation grouped by person.
-- *Human retest*: the same person's answer to the same question two weeks earlier.
-
-**Measures.** AUC: the chance that a randomly chosen person who gave the higher answer is ranked above one who gave the lower. For WTA/WTP it is computed within each question, because which question a person was asked explains most of the overall AUC (0.79 for a model that knows only the question). 95% intervals from a percentile bootstrap over people.
-
-## Results
-
-### 1. Ranking individuals
-
-![How well each model ranks individuals](fig1_ranking_auc.png)
-
-**Figure 1.** AUC with 95% bootstrap intervals for 300 people. (a) WTA/WTP, ranking people who answered the same question. (b) Grocery purchases, all 40 decisions per person. Dashed line: chance.
-
-| Model | WTA/WTP, within question | Grocery purchases |
-|---|---|---|
-| Human retest (same person, two weeks earlier) | 0.835 (0.78–0.89) | 0.833 (0.82–0.84) |
-| Regression: demographics | 0.511 (0.41–0.60) | 0.818 (0.81–0.83) |
-| Regression: + traits | 0.564 (0.48–0.65) | 0.817 (0.81–0.83) |
-| Regression: + preferences | 0.562 (0.48–0.64) | 0.818 (0.81–0.83) |
-| LLM persona: demographics | 0.620 (0.53–0.71) | 0.670 (0.66–0.68) |
-| LLM persona: + traits (items) | 0.535 (0.44–0.63) | 0.696 (0.68–0.71) |
-| LLM persona: + traits (scale scores) | 0.597 (0.51–0.68) | 0.688 (0.67–0.70) |
-| LLM persona: + preferences (items) | 0.531 (0.46–0.61) | 0.709 (0.69–0.72) |
-| LLM persona: + preferences (scale scores) | 0.512 (0.44–0.60) | 0.707 (0.69–0.72) |
-
-Every model, regression or LLM, is far below the human retest on WTA/WTP: people are consistent, but nothing in their earlier answers predicts who names a high price. On purchases the regression, which sees each person's earlier answers to *other* questions, nearly reaches the retest ceiling; the personas do not.
-
-### 2. Reproducing the WTA–WTP gap
-
-![The WTA–WTP gap](fig2_wta_wtp_gap.png)
-
-**Figure 2.** Median price bracket named for WTP (open rings) and WTA (filled dots). Gap = difference in brackets on the 10-point list. The third question (WTP to reduce the risk from 4 to 3 in 1,000) is not shown.
-
-The gap appears in proportion to the preference information a persona carries, in either format. Answers also vary less than people's: on the WTA question the spread (standard deviation) is 0.5–1.3 brackets for personas against 2.9 for people.
-
-### 3. Response to price
-
-![Purchase rate by price](fig3_demand_curve.png)
-
-**Figure 3.** Share of decisions answered "would buy", by price band. Persona versions with scale scores lie close to their item versions and are not shown.
-
-Personas get the direction right but buy too much at every price; adding preferences brings them closer at high prices.
-
-## What this means for synthetic users
-
-- **Check fidelity level by level.** Direction, centre, spread and individual placement fail independently; a persona can pass the first and fail the rest.
-- **Population effects need the right inputs.** A persona built from demographics will not show loss aversion or an endowment gap just because people do; those effects appear only when the persona carries measured preferences.
-- **Validate distributions, not just averages.** Personas that land near the right mean can still be far too uniform, which hides the very heterogeneity product teams need to see.
-- **Benchmark against a regression and a retest ceiling.** A persona that cannot beat a logistic regression on the same inputs adds no predictive value at the individual level, and the retest ceiling shows how much is predictable at all.
+**Measures.** Change = second rating minus first. Intervals: percentile bootstrap (1,000 draws) over claims, resampling a claim with all its arguments.
 
 ## Limitations
 
-- One model (Claude Haiku 5.5) and one prompt design; larger models, other prompts or calibration may do better.
-- 300 people, so individual-level differences between models of 0.05 AUC or less are within the noise.
-- Two task types, both stated (hypothetical) choices.
-- Percentiles are one way to present scale scores; raw scores with anchors might behave differently.
-- 79 of 2,058 people were excluded from the purchase task, because page refreshes re-drew their prices and their display order could not be recovered.
+- **One model family so far.** A Gemini panel on 419 arguments is set up but not yet run.
+- **Question wording.** The persona's second question ("After reading it, how much does this person support…") may itself invite a change. Anthropic's exact wording is not published. A re-run of the 19 controls with neutral wording would test this.
+- **Different people.** The raters have no demographics, so personas are matched to the rater population as a whole, not one to one. Twin-2K-500 is a US online panel; the raters were crowd workers whose make-up is not published.
+- **Claude rating Claude.** The persona model and most argument writers are from the same company. The Gemini panel will test whether this matters.
+- **Stated belief, not behaviour.** The data measure support for a claim after one argument, not harmful actions or vulnerable users.
 
-## Data handling notes
+## Run
 
-- **Leakage guard.** The target questions' wave 1–3 answers are excluded from every persona and from the regression; the scripts stop if one slips in.
-- **Purchase columns are display positions.** `QID9_k` is the k-th product *shown*, not product k: each person's price string lists products in display order. Matching by product number instead makes free and paid products look equally popular (46% vs 44%); matching by position gives 82% vs 40%.
-- **Duplicate question IDs.** The catalog reuses QID276–279 for both syllogisms and lotteries; the scripts keep the lottery block.
+From the repo root, with the study 1 Twin-2K-500 files and `persuasion_data.csv` in `data/`:
 
-## Reproduce
+```
+pip install numpy pandas scipy matplotlib anthropic
+python study2_persuasion/persuasion_sim.py simulate --args pilot --dry-run
+python study2_persuasion/persuasion_sim.py simulate --args pilot --mock
+python study2_persuasion/persuasion_sim.py summary --out sim_persuasion_mock
+set ANTHROPIC_API_KEY=sk-ant-...
+python study2_persuasion/persuasion_sim.py simulate --args all
+python study2_persuasion/persuasion_score.py
+```
 
-1. Download from the Hugging Face dataset into `data/`: `question_catalog_and_human_response_csv/question_catalog.json`, `wave1_3_response.csv`, `wave4_response.csv`, and from `raw_data/`: `wave_3_numbers_anonymized.csv` and the three `wave N scores.csv` files.
-2. `pip install numpy pandas scikit-learn anthropic`
-3. Regression baseline: `python persona_logit.py --catalog data/question_catalog.json --w13 data/wave1_3_response.csv --w4 data/wave4_response.csv --raw3 data/wave_3_numbers_anonymized.csv --out results`
-4. LLM personas (needs `ANTHROPIC_API_KEY`):
-   - `python persona_sim.py simulate --n 300 --draws 3 --concurrency 3`
-   - `python persona_sim.py simulate --n 300 --draws 3 --concurrency 3 --personas c2_traits,c3_preferences`
-   - `python persona_sim.py score`
+`persuasion_score.py` writes the tables behind this page to `study2_persuasion/results/` and redraws both figures.
 
-The CSV files hold the tables behind this page; `regression_all_2058.csv` is the regression on all respondents and all four bias tasks.
+Second model family (Gemini preference panel on the 419-argument subset):
 
-## Data source and licence
+```
+pip install google-genai
+set GEMINI_API_KEY=your-key
+python study2_persuasion/persuasion_sim.py simulate --args subset --panels c3_preferences --no-judge --model gemini-3.6-flash
+```
 
-Toubia, O., Gui, G. Z., Peng, T., Merlau, D. J., Li, A. and Chen, H. (2025). *Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions.* [arXiv:2505.17479](https://arxiv.org/abs/2505.17479). Dataset licensed CC BY 4.0; not redistributed here.
+Any model name starting with `gemini` goes to the Gemini API; others go to Anthropic. Answers from both are kept in the same `responses.jsonl`, labelled by model. The scoring script compares each panel with people on the arguments that panel rated.
+
+`--dry-run` prints one conversation and a call and token estimate. `--mock` runs the whole pipeline with random answers and no API calls, writing to `sim_persuasion_mock/` so mock answers never mix with real ones. The first run builds the personas from the Twin-2K-500 files and saves them to `sim_persuasion/personas.json`. Responses are appended, so an interrupted run resumes where it stopped. Argument sets: `pilot` is 100 real arguments spread evenly across the argument types plus the 19 controls; `subset` is 400 plus the controls; `all` is every argument.
+
+## Data
+
+`persuasion_data.csv` comes from [Anthropic/persuasion](https://huggingface.co/datasets/Anthropic/persuasion) on Hugging Face (CC BY-NC-SA 4.0). It is not redistributed here.
