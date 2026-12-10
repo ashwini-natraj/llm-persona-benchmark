@@ -2,6 +2,10 @@
 
 *Ashwini Natraj, December 2026. Preliminary results: one model family so far; a Gemini replication is planned.*
 
+**Studies**
+- Study 1 (this page): do LLM personas behave like the people they are built from?
+- [Study 2](study2_persuasion/): can persona panels stand in for people in persuasion tests? *(preliminary)*
+
 If labs used synthetic participants to screen AI-written arguments before running costly human studies, would a panel of LLM personas see what people see? I gave the same 300 Twin-2K-500 personas as [study 1](../README.md) the task that real people did in Anthropic's public persuasion study, and compared their answers with the people's.
 
 ## Summary
