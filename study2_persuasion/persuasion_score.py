@@ -235,7 +235,7 @@ if __name__ == "__main__":
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="sim_persuasion")
     ap.add_argument("--results", default="study2_persuasion/results")
-    ap.add_argument("--figdir", default="study2_persuasion")
+    ap.add_argument("--figdir", default=".")
     ap.add_argument("--boot", type=int, default=1000)
     ap.add_argument("--no-figures", action="store_true")
     main(ap.parse_args())
