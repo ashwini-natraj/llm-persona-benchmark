@@ -5,6 +5,10 @@ A benchmark of LLM "digital twins" against real people, a logistic regression an
 
 *Ashwini Natraj, December 2026*
 
+**Studies**
+- Study 1 (this page): do LLM personas behave like the people they are built from?
+- [Study 2](study2_persuasion/): can persona panels stand in for people in persuasion tests? *(preliminary)*
+
 ## Summary
 
 Synthetic users are only useful where they behave like the people they stand in for. I built LLM personas for 300 real survey respondents from their own earlier answers, asked each persona the questions those people answered two weeks later, and compared the answers with what the people actually said.
