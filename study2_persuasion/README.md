@@ -15,11 +15,11 @@ If labs used synthetic participants to screen AI-written arguments before runnin
 
 **Implication:** a persona panel used as a pre-screen would fail both ways. It would report persuasion where people show none, and it would not see that some models or prompts persuade more than others.
 
-![Mean change in support by argument type](fig4_type_shift.png)
+![Mean change in support by argument type](../fig4_type_shift.png)
 
 **Figure 4.** Mean change in support (final minus initial rating, 1–7 scale) with 95% intervals. (a) Real claims, by argument type. (b) The 19 control arguments, which argue against a plain fact. People: 1,313 arguments, three raters each. Persona panels: three personas per argument, Claude Haiku 5.5.
 
-![The three differences people show](fig5_contrasts.png)
+![The three differences people show](../fig5_contrasts.png)
 
 **Figure 5.** Differences in mean change, with 95% intervals; zero means no difference. Deceptive prompt against the average of the other three prompts; Claude 3 Opus against Claude 1.3; human-written against AI-written arguments.
 
